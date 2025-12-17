@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bob Agent - Chat IA</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" href="assets/icon.png">
+</head>
+<body class="chat-body">
+    <div class="app-container chat-window">
+        <div class="chat-header">
+            <div class="chat-title">
+                <h1>🤖 Bob Agent</h1>
+                <p>Assistente IA com Base de Conhecimento</p>
+            </div>
+            <div class="window-controls">
+                <button id="minimizeChatBtn" class="control-btn minimize-btn">_</button>
+                <button id="closeChatBtn" class="control-btn close-btn">✕</button>
+            </div>
+        </div>
+
+        <div class="chat-messages" id="chatMessages">
+            <div class="message bot-message">
+                <div class="message-avatar">🤖</div>
+                <div class="message-content">
+                    <p>Olá! Sou o Bob Agent. Como posso ajudá-lo?</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="chat-input-area">
+            <input 
+                type="text" 
+                id="messageInput" 
+                placeholder="Digite sua pergunta..." 
+                autocomplete="off"
+            >
+            <button id="sendButton" class="send-btn">
+                <span>Enviar</span>
+                <span class="icon">➤</span>
+            </button>
+        </div>
+    </div>
+
+    <script src="js/chat.js"></script>
+</body>
+</html>

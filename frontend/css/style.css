@@ -1,0 +1,465 @@
+/* Adicione estas regras no início do seu style.css */
+.custom-titlebar {
+    -webkit-app-region: drag; /* Permite arrastar a janela */
+    height: 30px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 10px;
+    font-size: 12px;
+    position: relative;
+    z-index: 1000; /* Garante que fique acima de outros elementos */
+}
+
+.titlebar-drag-region {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    -webkit-app-region: drag;
+}
+
+.titlebar-title {
+    -webkit-app-region: no-drag; /* Não arrastar sobre o título */
+    flex-grow: 1;
+    text-align: center;
+    font-weight: bold;
+}
+
+.titlebar-controls {
+    -webkit-app-region: no-drag; /* Não arrastar sobre os botões */
+    display: flex;
+    gap: 5px;
+}
+
+.control-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 16px;
+    width: 25px;
+    height: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    border-radius: 3px;
+}
+
+.control-btn:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.close-btn:hover {
+    background-color: #e81123; /* Cor vermelha para fechar */
+}
+
+/* Ajuste o container principal para acomodar a barra de título */
+.app-container {
+    display: flex;
+    flex-direction: column; /* Mude para coluna para a barra de título ficar em cima */
+    height: 100vh;
+    overflow: hidden;
+}
+
+.main-content-wrapper {
+    flex: 1; /* Ocupa o restante do espaço */
+    display: flex;
+    overflow: hidden;
+}
+
+
+/* Adicione estas regras no início do seu style.css */
+.custom-titlebar {
+    -webkit-app-region: drag; /* Permite arrastar a janela */
+    height: 30px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 10px;
+    font-size: 12px;
+    position: relative;
+    z-index: 1000; /* Garante que fique acima de outros elementos */
+}
+
+.titlebar-drag-region {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    -webkit-app-region: drag;
+}
+
+.titlebar-title {
+    -webkit-app-region: no-drag; /* Não arrastar sobre o título */
+    flex-grow: 1;
+    text-align: center;
+    font-weight: bold;
+}
+
+.titlebar-controls {
+    -webkit-app-region: no-drag; /* Não arrastar sobre os botões */
+    display: flex;
+    gap: 5px;
+}
+
+.control-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 16px;
+    width: 25px;
+    height: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    border-radius: 3px;
+}
+
+.control-btn:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.close-btn:hover {
+    background-color: #e81123; /* Cor vermelha para fechar */
+}
+
+/* Ajuste o container principal para acomodar a barra de título */
+.app-container {
+    display: flex;
+    flex-direction: column; /* Mude para coluna para a barra de título ficar em cima */
+    height: 100vh;
+    overflow: hidden;
+}
+
+.main-content-wrapper {
+    flex: 1; /* Ocupa o restante do espaço */
+    display: flex;
+    overflow: hidden;
+}
+
+/* O restante do seu CSS existente pode vir aqui */
+/* ... */
+/* Variáveis CSS */
+    :root {
+        --primary: #667eea;
+        --primary-dark: #764ba2;
+        --secondary: #f093fb;
+        --success: #4caf50;
+        --danger: #f44336;
+        --warning: #ff9800;
+        --dark: #1a1a1a;
+        --light: #f5f5f5;
+        --border: #e0e0e0;
+        --shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Estilos Globais */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        color: var(--dark);
+        overflow: hidden; /* Evita scrollbars indesejados */
+    }
+
+    /* Estilos para o corpo do widget (transparente) */
+    .widget-body {
+        background-color: transparent;
+    }
+
+    /* Estilos para o corpo do chat */
+    .chat-body {
+        background-color: transparent; /* Para a janela do Electron ser transparente */
+    }
+
+    /* ===== FLOATING WIDGET ICON ===== */
+    .floating-widget {
+        position: fixed; /* Mantém na posição mesmo com scroll */
+        bottom: 20px;
+        right: 20px;
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 30px;
+        color: white;
+        cursor: pointer;
+        box-shadow: var(--shadow);
+        transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+        z-index: 1000; /* Garante que fique acima de outros elementos */
+        animation: pulse 2s infinite;
+    }
+
+    .floating-widget:hover {
+        transform: scale(1.1);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    @keyframes pulse {
+        0% {
+            transform: scale(1);
+            box-shadow: var(--shadow);
+        }
+        50% {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+        }
+        100% {
+            transform: scale(1);
+            box-shadow: var(--shadow);
+        }
+    }
+
+    /* ===== CHAT WINDOW CONTAINER ===== */
+    .chat-window {
+        width: 100%;
+        height: 100%;
+        background: white;
+        border-radius: 12px;
+        box-shadow: var(--shadow);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        /* Animação de entrada/saída */
+        opacity: 1;
+        transform: translateY(0);
+        transition: opacity 0.3s ease-out, transform 0.3s ease-out;
+    }
+
+    /* Estilos para a barra de título personalizada */
+    .chat-header {
+        -webkit-app-region: drag; /* Permite arrastar a janela */
+        background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+        color: white;
+        padding: 15px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-top-left-radius: 12px;
+        border-top-right-radius: 12px;
+    }
+
+    .chat-title h1 {
+        font-size: 20px;
+        margin-bottom: 2px;
+    }
+
+    .chat-title p {
+        font-size: 11px;
+        opacity: 0.9;
+    }
+
+    .window-controls {
+        -webkit-app-region: no-drag; /* Desabilita arrastar nos botões */
+        display: flex;
+        gap: 5px;
+    }
+
+    .control-btn {
+        background: none;
+        border: none;
+        color: white;
+        font-size: 18px;
+        width: 28px;
+        height: 28px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: background-color 0.2s;
+    }
+
+    .control-btn:hover {
+        background-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .close-btn:hover {
+        background-color: var(--danger);
+    }
+
+    /* ===== CHAT MESSAGES ===== */
+    .chat-messages {
+        flex: 1;
+        overflow-y: auto;
+        padding: 20px;
+        background: var(--light);
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .message {
+        display: flex;
+        gap: 10px;
+        animation: slideIn 0.3s ease-in;
+    }
+
+    @keyframes slideIn {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .message-avatar {
+        font-size: 20px;
+        min-width: 28px;
+        height: 28px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-radius: 50%;
+        background-color: var(--primary);
+        color: white;
+    }
+
+    .user-message .message-avatar {
+        background-color: var(--border);
+        color: var(--dark);
+    }
+
+    .message-content {
+        max-width: 80%;
+    }
+
+    .message-content p {
+        padding: 12px 16px;
+        border-radius: 12px;
+        word-wrap: break-word;
+        line-height: 1.4;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    }
+
+    .bot-message .message-content p {
+        background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+        color: white;
+        border-bottom-left-radius: 2px;
+    }
+
+    .user-message {
+        justify-content: flex-end;
+    }
+
+    .user-message .message-content p {
+        background: var(--light);
+        color: var(--dark);
+        border: 1px solid var(--border);
+        border-bottom-right-radius: 2px;
+    }
+
+    /* ===== CHAT INPUT AREA ===== */
+    .chat-input-area {
+        display: flex;
+        gap: 10px;
+        padding: 15px 20px;
+        background: white;
+        border-top: 1px solid var(--border);
+        border-bottom-left-radius: 12px;
+        border-bottom-right-radius: 12px;
+    }
+
+    #messageInput {
+        flex: 1;
+        padding: 12px 16px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        font-size: 14px;
+        outline: none;
+        transition: all 0.3s;
+    }
+
+    #messageInput:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    .send-btn {
+        padding: 12px 20px;
+        background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: bold;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.3s;
+    }
+
+    .send-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow);
+    }
+
+    .send-btn:active {
+        transform: translateY(0);
+    }
+
+    /* ===== LOADING INDICATOR ===== */
+    .loading {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        background: white;
+        border-radius: 50%;
+        animation: typing-dots 1.5s infinite;
+        margin: 0 2px;
+    }
+
+    .loading:nth-child(2) {
+        animation-delay: 0.2s;
+    }
+
+    .loading:nth-child(3) {
+        animation-delay: 0.4s;
+    }
+
+    @keyframes typing-dots {
+        0%, 80%, 100% {
+            transform: scale(0);
+        }
+        40% {
+            transform: scale(1);
+        }
+    }
+
+    /* ===== SCROLLBAR ===== */
+    ::-webkit-scrollbar {
+        width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: var(--light);
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: var(--border);
+        border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: #999;
+    }

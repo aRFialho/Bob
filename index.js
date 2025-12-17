@@ -1,5 +1,7 @@
+// index.js (na raiz do projeto)
 require('dotenv').config();
 
+// Verificar se API Key está configurada
 if (!process.env.GROQ_API_KEY) {
   console.error('❌ ERRO: GROQ_API_KEY não está configurada no .env');
   process.exit(1);
@@ -7,7 +9,7 @@ if (!process.env.GROQ_API_KEY) {
 
 const express = require('express');
 const cors = require('cors');
-const path = require('path');
+const path = require('path'); // Adicione esta linha
 const chatRoutes = require('./backend/routes/chat');
 const adminRoutes = require('./backend/routes/admin');
 
@@ -20,9 +22,10 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 // Servir arquivos estáticos do frontend
+// Ajuste o caminho para a pasta 'frontend'
 app.use(express.static(path.join(__dirname, 'frontend')));
 
-// Rotas da API
+// Rotas
 app.use('/api/chat', chatRoutes);
 app.use('/api/admin', adminRoutes);
 
@@ -31,9 +34,9 @@ app.get('/api/health', (req, res) => {
   res.json({ status: 'OK', message: 'Bob Agent Backend está rodando!' });
 });
 
-// Servir index.html para qualquer rota não encontrada
+// Servir chat.html para qualquer rota não encontrada (para o Electron)
 app.get('*', (req, res) => {
-  res.sendFile(path.join(__dirname, 'frontend/index.html'));
+  res.sendFile(path.join(__dirname, 'frontend/chat.html'));
 });
 
 // Tratamento de erros
@@ -50,5 +53,6 @@ app.listen(PORT, () => {
   console.log(`🤖 Bob Agent Backend rodando em http://localhost:${PORT}`);
   console.log(`📚 Base de conhecimento: ${process.env.DB_PATH}`);
   console.log(`🔑 Modelo IA: ${process.env.GROQ_MODEL}`);
-  console.log(`\n✅ Acesse: http://localhost:${PORT}`);
 });
+
+module.exports = app;
