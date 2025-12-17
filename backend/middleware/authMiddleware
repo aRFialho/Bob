@@ -1,0 +1,47 @@
+const jwt = require('jsonwebtoken');
+
+/**
+ * Middleware para autenticar requisições usando JWT
+ * Verifica se o token está presente no header Authorization
+ * e se é válido
+ */
+const authenticateToken = (req, res, next) => {
+  try {
+    // Obtém o token do header Authorization (formato: "Bearer <token>")
+    const authHeader = req.headers['authorization'];
+    const token = authHeader && authHeader.split(' ')[1]; // Extrai o token após "Bearer "
+
+    if (!token) {
+      return res.status(401).json({ 
+        error: 'Token não fornecido',
+        message: 'Acesso negado. Token de autenticação é obrigatório.'
+      });
+    }
+
+    // Verifica e decodifica o token JWT
+    const jwtSecret = process.env.JWT_SECRET || 'seu_jwt_secret_aqui';
+    
+    jwt.verify(token, jwtSecret, (err, user) => {
+      if (err) {
+        console.error('Erro ao verificar token:', err.message);
+        return res.status(403).json({ 
+          error: 'Token inválido ou expirado',
+          message: 'O token fornecido não é válido ou expirou.'
+        });
+      }
+
+      // Se o token é válido, adiciona os dados do usuário ao objeto req
+      req.user = user;
+      next();
+    });
+
+  } catch (error) {
+    console.error('Erro no middleware de autenticação:', error);
+    res.status(500).json({ 
+      error: 'Erro ao validar token',
+      details: error.message 
+    });
+  }
+};
+
+module.exports = { authenticateToken };

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bob Agent - Chat IA</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" href="assets/icon.png">
+</head>
+<body>
+    <div class="app-container">
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-icon">🤖</span>
+                    <span class="logo-text">Bob Agent</span>
+                </div>
+            </div>
+
+            <div class="sidebar-menu">
+                <button class="menu-item active" data-action="chat">
+                    <span class="icon">💬</span>
+                    <span>Chat</span>
+                </button>
+                <button class="menu-item" data-action="knowledge">
+                    <span class="icon">📚</span>
+                    <span>Base de Conhecimento</span>
+                </button>
+                <button class="menu-item" data-action="settings">
+                    <span class="icon">⚙️</span>
+                    <span>Configurações</span>
+                </button>
+            </div>
+
+            <div class="sidebar-footer">
+                <p>v1.0.0</p>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <!-- Chat View -->
+            <div class="view active" id="chatView">
+                <div class="chat-header">
+                    <h1>Chat com Bob Agent</h1>
+                    <p>Assistente IA com Base de Conhecimento</p>
+                </div>
+
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message bot-message">
+                        <div class="message-avatar">🤖</div>
+                        <div class="message-content">
+                            <p>Olá! Sou o Bob Agent. Como posso ajudá-lo?</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chat-input-area">
+                    <input 
+                        type="text" 
+                        id="messageInput" 
+                        placeholder="Digite sua pergunta..." 
+                        autocomplete="off"
+                    >
+                    <button id="sendButton" class="send-btn">
+                        <span>Enviar</span>
+                        <span class="icon">➤</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Knowledge Base View -->
+            <div class="view" id="knowledgeView">
+                <div class="knowledge-header">
+                    <h1>Base de Conhecimento</h1>
+                    <button class="btn-primary" id="addKnowledgeBtn">+ Adicionar Item</button>
+                </div>
+
+                <div class="knowledge-list" id="knowledgeList">
+                    <p class="loading">Carregando...</p>
+                </div>
+            </div>
+
+            <!-- Settings View -->
+            <div class="view" id="settingsView">
+                <div class="settings-header">
+                    <h1>Configurações</h1>
+                </div>
+
+                <div class="settings-content">
+                    <div class="setting-item">
+                        <label>Modelo IA</label>
+                        <input type="text" id="modelInput" disabled>
+                    </div>
+
+                    <div class="setting-item">
+                        <label>Temperatura</label>
+                        <input type="range" id="temperatureSlider" min="0" max="1" step="0.1" value="0.3">
+                        <span id="temperatureValue">0.3</span>
+                    </div>
+
+                    <div class="setting-item">
+                        <label>Máximo de Tokens</label>
+                        <input type="number" id="maxTokensInput" value="500">
+                    </div>
+
+                    <button class="btn-primary" id="saveSettingsBtn">Salvar Configurações</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

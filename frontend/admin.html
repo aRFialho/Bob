@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Admin - Bob Agent</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: #f0f0f0; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        h1 { color: #333; }
+        form { background: white; padding: 20px; border-radius: 5px; margin: 20px 0; }
+        input, textarea { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ddd; border-radius: 3px; }
+        button { padding: 10px 20px; background: #667eea; color: white; border: none; border-radius: 3px; cursor: pointer; }
+        button:hover { background: #764ba2; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Admin Panel - Bob Agent</h1>
+        <form id="loginForm">
+            <h2>Login</h2>
+            <input type="password" id="password" placeholder="Senha" required>
+            <button type="submit">Entrar</button>
+        </form>
+        <div id="admin" style="display:none;">
+            <h2>Adicionar Conhecimento</h2>
+            <form id="addForm">
+                <input type="text" id="category" placeholder="Categoria" required>
+                <input type="text" id="topic" placeholder="Tópico" required>
+                <textarea id="content" placeholder="Conteúdo" required></textarea>
+                <button type="submit">Adicionar</button>
+            </form>
+        </div>
+    </div>
+    <script>
+        const BACKEND_URL = 'http://localhost:3001';
+        let token = localStorage.getItem('token');
+
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const password = document.getElementById('password').value;
+            try {
+                const res = await fetch(`${BACKEND_URL}/api/admin/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ password })
+                });
+                const data = await res.json();
+                if (res.ok) {
+                    token = data.token;
+                    localStorage.setItem('token', token);
+                    document.getElementById('loginForm').style.display = 'none';
+                    document.getElementById('admin').style.display = 'block';
+                    alert('Login realizado!');
+                } else {
+                    alert('Erro: ' + data.error);
+                }
+            } catch (err) {
+                alert('Erro ao conectar');
+            }
+        });
+
+        document.getElementById('addForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const category = document.getElementById('category').value;
+            const topic = document.getElementById('topic').value;
+            const content = document.getElementById('content').value;
+            try {
+                const res = await fetch(`${BACKEND_URL}/api/admin/upload-knowledge`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({ category, topic, content })
+                });
+                const data = await res.json();
+                if (res.ok) {
+                    alert('Conhecimento adicionado!');
+                    document.getElementById('addForm').reset();
+                } else {
+                    alert('Erro: ' + data.error);
+                }
+            } catch (err) {
+                alert('Erro ao conectar');
+            }
+        });
+
+        if (token) {
+            document.getElementById('loginForm').style.display = 'none';
+            document.getElementById('admin').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
